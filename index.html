@@ -112,14 +112,14 @@ function render(){
  <section class="work-area"><h2>⚒️ Workstations</h2><p id="stageText">Next: ${stageInfo.name} · ${stageInfo.hint}</p><div class="station-grid" id="stationGrid"></div>
  <div class="process-row"><button class="green" id="workBtn">Use workstation</button><button class="subtle" id="clearBtn">Clear station</button></div>
  <div class="progress"><span id="progressFill"></span></div><div class="tray"><div><strong>🍽️ Serving tray</strong><div id="trayText">${state.prepared?'Dish ready!':'Waiting for a finished dish…'}</div></div><span class="plated" id="trayDish">${state.prepared?order.emoji:'🍽️'}</span><button class="green" id="serveBtn" ${state.prepared?'':'disabled'}>Serve</button></div>
- </section></div><p class="help-line" id="helpLine">Make the dish shown in the butler’s bubble. Follow the workstation sequence.</p>`;
+ </section></div><p class="help-line" id="helpLine">${state.batch?'Your prepared batch is ready. Tap the highlighted next workstation to carry it there.':'Make the dish shown in the butler’s bubble. Follow the workstation sequence.'}</p>`;
  el('ingredientGrid').innerHTML=pantry[state.mode].map(([name,emoji])=>`<button class="ingredient" data-ingredient="${name}"><span class="emoji">${emoji}</span><small>${name}</small></button>`).join('');
  el('stationGrid').innerHTML=modeStations().map(key=>{const s=stations[key],active=key===stage;return `<button class="station ${active?'active':''}" data-station="${key}"><span class="emoji">${s.emoji}</span><strong>${s.name}</strong><small>${active?'CURRENT STEP':s.sub}</small><span class="contents">${active?state.stationItems.map(x=>x.emoji).join(' '):''}</span></button>`}).join('');
  el('ingredientGrid').querySelectorAll('[data-ingredient]').forEach(b=>{
   b.addEventListener('pointerdown',e=>startDrag(e,b.dataset.ingredient,b.querySelector('.emoji').textContent));
   b.addEventListener('click',()=>{if(state.paused)return;selected=b.dataset.ingredient;el('helpLine').textContent='Selected '+selected+'. Now tap the highlighted workstation.';});
  });
- el('stationGrid').querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>{if(selected){addIngredient(selected,b.dataset.station);selected=null}}));
+ el('stationGrid').querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>{if(selected){addIngredient(selected,b.dataset.station);selected=null}else if(state.batch&&b.dataset.station===stageName()){state.batch=false;save();tell('Batch moved to '+stations[stageName()].name+'.');render()}}));
  el('workBtn').onclick=workStation;el('clearBtn').onclick=()=>{state.stationItems=[];save();render()};el('serveBtn').onclick=serve;
  if(state.paused)pauseModal();
 }
@@ -137,6 +137,7 @@ function addIngredient(name,station){
 function workStation(){
  if(state.paused)return;
  const order=state.orders[0];if(!order)return;
+ if(state.batch){tell('Move the prepared batch to the highlighted workstation first.');return}
  const required=order.items.slice().sort(),placed=state.stationItems.map(x=>x.name).sort();
  if(placed.length!==3||placed.join('|')!==required.join('|')){tell('The ingredients are not quite right for '+order.name+'.');return}
  const expected=order.stages[state.stage];
@@ -146,9 +147,8 @@ function workStation(){
  setTimeout(()=>{
   el('workBtn')?.removeAttribute('disabled');
   if(state.paused)return;
-  state.stationItems=[];
-  if(state.stage<order.stages.length-1){state.stage++;state.batch=true;tell('Good! Now move the prepared batch to '+stations[order.stages[state.stage]].name+'.');}
-  else{state.prepared=order.name;state.batch=false;tell(order.name+' is ready for the royal table!');}
+  if(state.stage<order.stages.length-1){state.stage++;state.batch=true;tell('Good! Tap '+stations[order.stages[state.stage]].name+' to carry the batch there.');}
+  else{state.stationItems=[];state.prepared=order.name;state.batch=false;tell(order.name+' is ready for the royal table!');}
   save();render();
  },1100);
 }
