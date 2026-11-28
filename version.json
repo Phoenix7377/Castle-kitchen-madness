@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-11-28",
-  "notes": "First playable foundation: cooking, baking, castle hiring, offline shell and save."
+  "notes": "First playable foundation with cooking, baking, castle hiring, local saves, offline shell and cached-release rollback support."
 }
