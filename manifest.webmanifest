@@ -1,0 +1,9 @@
+{
+  "name": "Castle Kitchen Madness",
+  "short_name": "Castle Kitchen",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#302331",
+  "theme_color": "#241a24",
+  "description": "Cook royal feasts and bake treats in your medieval castle."
+}
