@@ -2,58 +2,168 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#241a24"><meta name="description" content="Run the royal castle kitchen. Cook, bake, hire helpers and serve the kingdom.">
+<meta name="theme-color" content="#38252b"><meta name="description" content="A hands-on medieval royal kitchen game.">
 <link rel="manifest" href="./manifest.webmanifest"><title>Castle Kitchen Madness</title>
 <style>
-:root{--ink:#2a2028;--plum:#392638;--gold:#e7b95c;--cream:#fff3d9;--paper:#f3dfb8;--red:#a8473b;--green:#53734d;--shadow:0 8px 24px #160e1640}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#71513c,#302331 70%);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 13px;background:var(--gold);color:#35242a;font-weight:bold;box-shadow:0 3px 0 #9a7134}button:active{transform:translateY(2px);box-shadow:0 1px 0 #9a7134}button:disabled{opacity:.4;cursor:not-allowed}
-.top{max-width:1100px;margin:auto;padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between;color:var(--cream);gap:10px}.brand{font-size:clamp(20px,4vw,30px);font-weight:bold;color:#ffe4a5;text-shadow:0 2px #1a111a}.top-actions{display:flex;gap:8px}.top button{padding:9px 11px}.wrap{max-width:1100px;margin:auto;padding:10px 14px 30px}.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.stat{background:#fff0d2;border:2px solid #b88b4c;border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);font-weight:bold}.scene{background:linear-gradient(#d5a36d,#a76d4e 45%,#674238);border:5px solid #4b2e2d;border-radius:20px;box-shadow:var(--shadow);padding:clamp(12px,3vw,24px);position:relative;overflow:hidden}.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 80px,#4b2e2d18 81px 86px);pointer-events:none}.scene>*{position:relative}.room-title{color:#fff1ce;text-shadow:0 2px 3px #392027;font-size:24px;margin:0 0 12px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{background:#67443c;color:#ffedc8;box-shadow:0 3px #38232b}.tabs button.active{background:var(--gold);color:#35242a}.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}.order{background:#fff1d5;border:2px solid #9d7546;border-radius:14px;padding:10px;box-shadow:0 4px 0 #714a36}.order strong{display:block;font-size:17px}.order small{color:#745b4a}.order .serve{margin-top:8px;width:100%}.workbench{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:#f9e8c7;border:2px solid #a77a48;border-radius:15px;padding:12px;box-shadow:0 4px 0 #714a36}.panel h3{margin:0 0 9px;color:#51342e}.ingredients,.tools,.actions{display:flex;flex-wrap:wrap;gap:7px}.ingredient{background:#fff9e9;border:1px solid #c9a77b;box-shadow:0 2px #b18a5d;padding:9px 10px;border-radius:10px;font-size:15px}.ingredient.selected{outline:3px solid #64804c;background:#e8f0d9}.dish{min-height:72px;background:#e6c99a;border:2px dashed #a77a48;border-radius:12px;padding:10px;margin:8px 0}.dish .picked{font-size:22px;margin-right:5px}.tool{background:#745044;color:white;box-shadow:0 3px #442d2a}.primary{background:#57734d;color:white;box-shadow:0 3px #354c31}.muted{background:#e2d0ad;box-shadow:0 3px #aa936b}.footnote{color:#fff0d0;text-align:center;font-size:13px;margin:13px}.overlay{position:fixed;inset:0;background:#130d16bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay.show{display:flex}.modal{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--cream);border:4px solid #a87b43;border-radius:18px;padding:18px;box-shadow:var(--shadow)}.modal h2{margin-top:0}.modal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #d5bd96;padding:10px 0}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#261b26;color:#fff1d1;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:9;display:none}.toast.show{display:block}
-@media(max-width:650px){.workbench{grid-template-columns:1fr}.top{align-items:flex-start}.brand{max-width:180px}.tabs button{flex:1}.scene{padding:12px}.hud{gap:6px}.stat{padding:7px 9px;font-size:14px}}
+:root{--ink:#302229;--gold:#e9bd65;--cream:#fff2d4;--wood:#80513a;--wood2:#58382e;--green:#54754b;--red:#a84e43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#78513a,#30222c 72%);font-family:Georgia,serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:9px 12px;background:var(--gold);color:#39262a;font-weight:bold;box-shadow:0 3px 0 #a1783d}button:active{transform:translateY(2px);box-shadow:0 1px 0 #a1783d}button:disabled{opacity:.45;cursor:not-allowed}
+header{max-width:1100px;margin:auto;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#ffedc8}.brand{font-size:clamp(20px,4vw,29px);font-weight:bold;color:#ffe0a0;text-shadow:0 2px #241820}.head-actions{display:flex;gap:7px}
+.wrap{max-width:1100px;margin:auto;padding:8px 14px 30px}.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.stat{background:#fff0d2;border:2px solid #b88b4c;border-radius:11px;padding:7px 11px;font-weight:bold}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{background:#67443c;color:#ffedc8;box-shadow:0 3px #38232b;flex:1}.tabs button.active{background:var(--gold);color:#35242a}
+.room{position:relative;overflow:hidden;border:5px solid #4a2d2c;border-radius:20px;min-height:570px;padding:14px;background:linear-gradient(#d5a36d 0 42%,#986044 42% 100%);box-shadow:0 10px 30px #100a1080}
+.room:before{content:"";position:absolute;inset:0 0 45% 0;background:repeating-linear-gradient(90deg,transparent 0 94px,#613d3322 95px 101px),linear-gradient(#f0c78a,#bb8058);pointer-events:none}
+.room-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff1ce;text-shadow:0 2px 3px #3d2526}.room-head h1{font-size:clamp(20px,4vw,27px);margin:0}
+.butler-lane{height:145px;position:relative;z-index:1;border-bottom:7px solid #684332;display:flex;align-items:end;margin:2px -2px 12px}
+.butler{position:absolute;left:4%;bottom:0;width:100px;height:125px;animation:butlerArrive 1.15s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 5px 3px #39231c55)}
+@keyframes butlerArrive{0%{transform:translateX(-145px)}65%{transform:translateX(24px)}82%{transform:translateX(-8px)}100%{transform:translateX(0)}}
+.butler-head{position:absolute;top:8px;left:28px;width:46px;height:47px;border-radius:48% 48% 42% 42%;background:#e6b17c;border:3px solid #5d382b;font-size:27px;text-align:center;line-height:42px}
+.butler-hair{position:absolute;top:4px;left:26px;width:50px;height:18px;border-radius:50% 50% 15% 15%;background:#45302a}
+.butler-body{position:absolute;left:15px;top:51px;width:72px;height:68px;background:#34394a;border:4px solid #e5c078;border-radius:18px 18px 8px 8px}
+.butler-body:before{content:"";position:absolute;left:27px;top:0;height:58px;border-left:4px solid #f2e5d0}
+.butler-body:after{content:"";position:absolute;left:22px;top:8px;width:20px;height:20px;background:#9f4d3d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.butler-leg{position:absolute;bottom:0;left:29px;width:13px;height:20px;background:#392c30;transform:rotate(8deg);transform-origin:top;animation:legs .32s infinite alternate}
+.butler-leg.two{left:58px;animation-delay:.16s}@keyframes legs{to{transform:rotate(-16deg)}}
+.speech{position:absolute;left:125px;bottom:47px;background:#fff8e7;border:3px solid #9a7146;border-radius:17px;padding:10px 13px;min-width:165px;max-width:260px;box-shadow:0 4px 0 #734b39;display:flex;align-items:center;gap:10px;color:#49332d}
+.speech:before{content:"";position:absolute;left:-12px;bottom:17px;border-width:9px 12px 9px 0;border-style:solid;border-color:transparent #9a7146 transparent transparent}
+.speech small{display:block;font-size:11px;color:#80624a}.dish-picture{font-size:43px;line-height:1}
+.scene-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,2fr);gap:12px;align-items:stretch}
+.pantry,.work-area{background:#f7e6c5;border:3px solid #986b42;border-radius:15px;padding:11px;box-shadow:0 5px 0 #674431}
+.pantry h2,.work-area h2{font-size:19px;margin:0 0 8px;color:#56392f}.pantry p,.work-area p{font-size:13px;margin:4px 0 9px;color:#785d48}
+.ingredient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ingredient{min-height:66px;background:#fff8e8;border:2px solid #d3b78b;box-shadow:0 3px #b48a5c;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;user-select:none}
+.ingredient .emoji{font-size:29px;line-height:1.1}.ingredient small{font-size:11px;color:#725844}.ingredient.chosen{outline:3px solid #5c854e;background:#e8f0dc}
+.station-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.station{min-height:113px;background:linear-gradient(#9b6b4d,#694335);color:#fff2d8;border:3px solid #50312b;border-radius:13px;padding:8px 5px;text-align:center;box-shadow:inset 0 2px #d8a06b,0 3px #422a27;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.12s}
+.station .emoji{font-size:36px;line-height:1.1}.station strong{font-size:13px}.station small{font-size:10px;color:#ffe2ad}
+.station.over{outline:4px solid #f6d47d;transform:scale(1.025);background:#54704a}
+.station.active{border-color:#f1cf7b;box-shadow:0 0 0 2px #fff1bd,0 3px #422a27}
+.station .contents{font-size:11px;min-height:14px;color:#ffe3aa}
+.process-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.process-row button{flex:1}.green{background:#58764d;color:white;box-shadow:0 3px #364e32}.subtle{background:#e2cfaa;box-shadow:0 3px #ad946c}
+.progress{height:9px;background:#d3bd99;border-radius:8px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:#628650;transition:width .2s}
+.tray{margin-top:11px;background:#e4c391;border:3px dashed #9b7147;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:65px}
+.tray strong{font-size:14px}.tray .plated{font-size:30px}
+.help-line{color:#fff0cf;font-size:13px;text-align:center;margin:11px 0 0;position:relative;z-index:1}
+.drag-ghost{position:fixed;z-index:20;pointer-events:none;font-size:36px;background:#fff5dc;border:2px solid #a77b49;border-radius:12px;padding:5px;box-shadow:0 5px 18px #21131c77;transform:translate(-50%,-50%)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;background:#281d27;color:#fff1d1;padding:11px 16px;border-radius:12px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+.overlay{position:fixed;inset:0;background:#130d16bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}.overlay.show{display:flex}.modal{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--cream);border:4px solid #a87b43;border-radius:18px;padding:18px}.modal h2{margin-top:0}.modal-actions{display:flex;gap:8px;margin-top:14px}
+.castle-panel{position:relative;z-index:1;background:#f7e6c5;border:3px solid #986b42;border-radius:15px;padding:14px}.castle-panel h2{margin-top:0}.hire-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #d3b991;padding:12px 0}
+@media(max-width:700px){.room{padding:10px;min-height:0}.scene-grid{grid-template-columns:1fr}.butler-lane{height:130px}.butler{transform:scale(.88);transform-origin:bottom left}.speech{left:100px;max-width:calc(100% - 110px);min-width:0;padding:8px}.dish-picture{font-size:36px}.station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.station{min-height:100px}.pantry{order:2}.work-area{order:1}.head-actions button{padding:8px}.brand{max-width:210px}}
 </style></head>
 <body>
-<header class="top"><div class="brand">🏰 Castle Kitchen Madness</div><div class="top-actions"><button id="pauseBtn" aria-label="Pause game">Ⅱ Pause</button><button id="infoBtn" aria-label="Game information">ⓘ</button></div></header>
-<main class="wrap"><section class="hud"><div class="stat">🪙 <span id="gold">80</span></div><div class="stat">⭐ Renown <span id="renown">0</span></div><div class="stat">👩‍🍳 Helpers <span id="helpers">0</span></div><div class="stat">🏅 Day <span id="day">1</span></div></section>
+<header><div class="brand">🏰 Castle Kitchen Madness</div><div class="head-actions"><button id="pauseBtn">Ⅱ Pause</button><button id="infoBtn" aria-label="Information">ⓘ</button></div></header>
+<main class="wrap"><section class="hud"><div class="stat">🪙 <span id="gold">80</span></div><div class="stat">⭐ <span id="renown">0</span></div><div class="stat">👨‍🍳 <span id="helpers">0</span></div><div class="stat">🏅 Day <span id="day">1</span></div></section>
 <nav class="tabs"><button class="active" data-mode="cooking">🍲 Kitchen</button><button data-mode="baking">🥐 Bakery</button><button data-mode="castle">🏰 Castle</button></nav>
-<section class="scene"><h1 class="room-title" id="roomTitle">The Royal Kitchen</h1><div id="gameView"></div></section><p class="footnote">A little royal patience goes a long way. Progress saves on this device.</p></main>
-<div class="overlay" id="modalOverlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalContent"></div><div class="modal-actions"><button class="muted" id="closeModal">Close</button></div></div></div><div class="toast" id="toast"></div>
+<section class="room"><div class="room-head"><h1 id="roomTitle">The Royal Kitchen</h1><span id="modeMark">🍲</span></div><div id="gameView"></div></section></main>
+<div class="overlay" id="overlay"><div class="modal"><div id="modalContent"></div><div class="modal-actions"><button class="subtle" id="closeModal">Close</button></div></div></div><div class="toast" id="toast"></div>
 <script>
 (()=>{
-const VERSION='1.0.1',SAVE='ckm-save-v1',HOLIDAYS=[['New Year’s Day','01-01'],['Martin Luther King Jr. Day','January third Monday'],['Presidents Day','February third Monday'],['Memorial Day','May last Monday'],['Juneteenth','06-19'],['Independence Day','07-04'],['Labor Day','September first Monday'],['Indigenous Peoples’ Day','October second Monday of October'],['Veterans Day','11-11'],['Thanksgiving','November fourth Thursday'],['Christmas','12-25']];
-const catalog={
-cooking:[{name:'Hearty Stew',emoji:'🍲',items:['🥕','🥔','🍖'],time:5,reward:18},{name:'Royal Roast',emoji:'🍗',items:['🍖','🌿','🧅'],time:7,reward:25},{name:'Garden Salad',emoji:'🥗',items:['🥬','🥕','🍅'],time:3,reward:14},{name:'Cheese Tart',emoji:'🧀',items:['🥚','🧀','🌾'],time:6,reward:22},{name:'King’s Omelette',emoji:'🍳',items:['🥚','🧀','🌿'],time:4,reward:17}],
-baking:[{name:'Fresh Loaf',emoji:'🍞',items:['🌾','🥚','🥛'],time:6,reward:18},{name:'Berry Pie',emoji:'🥧',items:['🌾','🍓','🥚'],time:8,reward:26},{name:'Honey Cake',emoji:'🍰',items:['🌾','🍯','🥛'],time:7,reward:24},{name:'Sweet Biscuits',emoji:'🍪',items:['🌾','🥛','🍯'],time:4,reward:16},{name:'Royal Tartlets',emoji:'🧁',items:['🥚','🍓','🥛'],time:5,reward:21}]};
-const ingredients={cooking:['🥕','🥔','🍖','🌿','🧅','🥬','🍅','🥚','🧀'],baking:['🌾','🥚','🥛','🍓','🍯','🧈','🍎','🍫','🌰']};
-let state=load()||{gold:80,renown:0,helpers:0,day:1,mode:'cooking',selected:[],orders:[],paused:false,lastSeen:Date.now(),served:0,holidaySeen:[]};
-let timers=[];
+const VERSION='1.1.0',SAVE='ckm-save-v1';
+const recipes={
+ cooking:[
+ {name:'Hearty Stew',emoji:'🍲',items:['Carrot','Potato','Meat'],stages:['boil'],reward:18},
+ {name:'Royal Roast',emoji:'🍗',items:['Meat','Herbs','Onion'],stages:['fire'],reward:25},
+ {name:'Garden Salad',emoji:'🥗',items:['Lettuce','Carrot','Tomato'],stages:['chop'],reward:14},
+ {name:'Dried Herb Mix',emoji:'🌿',items:['Herbs','Herbs','Herbs'],stages:['dry'],reward:16}
+ ],
+ baking:[
+ {name:'Fresh Loaf',emoji:'🍞',items:['Flour','Egg','Milk'],stages:['mix','oven'],reward:18},
+ {name:'Berry Pie',emoji:'🥧',items:['Flour','Berries','Egg'],stages:['mix','oven'],reward:26},
+ {name:'Honey Cakes',emoji:'🍰',items:['Flour','Honey','Milk'],stages:['mix','oven'],reward:24},
+ {name:'Dried Berry Buns',emoji:'🧁',items:['Flour','Berries','Honey'],stages:['dry','mix','oven'],reward:23}
+ ]};
+const pantry={
+ cooking:[['Carrot','🥕'],['Potato','🥔'],['Meat','🍖'],['Herbs','🌿'],['Onion','🧅'],['Lettuce','🥬'],['Tomato','🍅']],
+ baking:[['Flour','🌾'],['Egg','🥚'],['Milk','🥛'],['Berries','🍓'],['Honey','🍯'],['Butter','🧈']]
+};
+const stations={
+ boil:{name:'Boiling cauldron',emoji:'♨️',sub:'BOIL',hint:'Drop stew ingredients here'},
+ fire:{name:'Fireplace',emoji:'🔥',sub:'ROAST',hint:'Cook over the hearth'},
+ chop:{name:'Chopping board',emoji:'🔪',sub:'CHOP',hint:'Prepare fresh ingredients'},
+ dry:{name:'Drying rack',emoji:'🌬️',sub:'DRY',hint:'Slow-dry herbs and berries'},
+ mix:{name:'Mixing bowl',emoji:'🥣',sub:'MIX',hint:'Combine your baking ingredients'},
+ oven:{name:'Stone oven',emoji:'🪵',sub:'BAKE',hint:'Bake until golden'}
+};
+let state=load()||{gold:80,renown:0,helpers:0,day:1,mode:'cooking',orders:[],served:0,lastSeen:Date.now(),paused:false,stationItems:[],stage:0,batch:null,prepared:null};
+let selected=null,ghost=null,dragName=null;
 function load(){try{return JSON.parse(localStorage.getItem(SAVE))}catch(e){return null}}
-function save(){state.lastSeen=Date.now();localStorage.setItem(SAVE,JSON.stringify(state));}
+function save(){state.lastSeen=Date.now();localStorage.setItem(SAVE,JSON.stringify(state))}
 function el(id){return document.getElementById(id)}
-function toast(s){el('toast').textContent=s;el('toast').classList.add('show');setTimeout(()=>el('toast').classList.remove('show'),2300)}
-function recipeMatch(items,mode){return catalog[mode].find(r=>r.items.every(x=>items.includes(x))&&items.length===r.items.length)}
-function newOrders(){const list=catalog[state.mode];state.orders=Array.from({length:3},(_,i)=>{const r=list[(Math.floor(Math.random()*list.length)+state.served+i)%list.length];return {...r,id:Date.now()+i,patience:100}});save()}
+function tell(s){el('toast').textContent=s;el('toast').classList.add('show');clearTimeout(tell.t);tell.t=setTimeout(()=>el('toast').classList.remove('show'),2300)}
+function activeRecipes(){return recipes[state.mode]}
+function newOrder(){const r=activeRecipes()[state.served%activeRecipes().length];state.orders=[{...r,id:Date.now()}];state.stationItems=[];state.stage=0;state.batch=null;state.prepared=null;save()}
 function updateHud(){el('gold').textContent=state.gold;el('renown').textContent=state.renown;el('helpers').textContent=state.helpers;el('day').textContent=state.day;el('pauseBtn').textContent=state.paused?'▶ Resume':'Ⅱ Pause'}
-function render(){updateHud();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));el('roomTitle').textContent=state.mode==='cooking'?'The Royal Kitchen':state.mode==='baking'?'The Castle Bakery':'Castle Management';if(state.mode==='castle'){renderCastle();return}if(!state.orders.length)newOrders();const mode=state.mode,view=el('gameView');view.innerHTML='<div class="orders" id="orders"></div><div class="workbench"><div class="panel"><h3>🧺 Ingredients</h3><div class="ingredients" id="ingredients"></div></div><div class="panel"><h3>🍽️ Preparation board</h3><div class="dish" id="dish">Choose ingredients to begin…</div><div class="tools"><button class="tool" id="clear">Clear board</button><button class="primary" id="cook">🔥 Prepare dish</button></div><p id="hint">Match the ingredients shown on an order.</p></div></div>';
-el('orders').innerHTML=state.orders.map(o=>'<article class="order"><strong>'+o.emoji+' '+o.name+'</strong><small>Reward: '+o.reward+' gold · '+o.time+' sec</small><div class="picked">'+o.items.join(' ')+'</div><small>Guest patience: '+Math.max(0,Math.round(o.patience))+'%</small><button class="serve" data-serve="'+o.id+'">Serve matching dish</button></article>').join('');
-el('ingredients').innerHTML=ingredients[mode].map(x=>'<button class="ingredient" data-ing="'+x+'">'+x+'</button>').join('');
-el('ingredients').querySelectorAll('[data-ing]').forEach(b=>b.onclick=()=>{if(state.paused)return;if(state.selected.length>=3){toast('Your board is full — prepare or clear it.');return}state.selected.push(b.dataset.ing);renderDish();});
-el('clear').onclick=()=>{state.selected=[];renderDish()};el('cook').onclick=prepare;
-el('orders').querySelectorAll('[data-serve]').forEach(b=>b.onclick=()=>serve(b.dataset.serve));
-renderDish();if(state.paused)showPause();}
-function renderDish(){const d=el('dish');if(d)d.innerHTML=state.selected.length?state.selected.map(x=>'<span class="picked">'+x+'</span>').join(''):'Choose ingredients to begin…';}
-function prepare(){if(state.paused)return;if(state.selected.length!==3){toast('Choose three ingredients first.');return}const r=recipeMatch(state.selected,state.mode);if(!r){toast('That combination needs a little more practice. Try an order’s ingredients.');return}state.prepared=r.name;toast('Prepared '+r.emoji+' '+r.name+'! Select its matching order.');el('hint').textContent='Ready: '+r.name+'. Tap its matching royal order to serve.';state.selected=[];renderDish();state.prepared=r.name;save()}
-function serve(id){if(state.paused)return;const order=state.orders.find(o=>String(o.id)===String(id));if(!order)return;if(state.prepared!==order.name){toast('Prepare '+order.name+' first!');return}state.gold+=order.reward;state.renown+=2;state.served++;state.prepared=null;state.orders=state.orders.filter(o=>o.id!==order.id);if(!state.orders.length){state.day++;newOrders();toast('Banquet complete! The court is delighted.')}else save();render()}
-function renderCastle(){const v=el('gameView');v.innerHTML='<div class="panel"><h3>👑 Your royal household</h3><p>Hire helpers to prepare a little income while you are away. Helpers work in the background when you return; this first version keeps offline earnings modest and capped.</p><div class="modal-row"><span>Kitchen apprentice<br><small>Earns 3 gold per 10 minutes away</small></span><button id="hire" '+(state.gold<60?'disabled':'')+'>Hire · 60 🪙</button></div><div class="modal-row"><span>Bakery assistant<br><small>Earns 3 gold per 10 minutes away</small></span><button id="hire2" '+(state.gold<60?'disabled':'')+'>Hire · 60 🪙</button></div><div class="modal-row"><span>Upgrade pantry<br><small>Small bonus to every completed order</small></span><button id="upgrade" '+(state.gold<100?'disabled':'')+'>Upgrade · 100 🪙</button></div><p>Helpers hired: <b>'+state.helpers+'</b> · Orders served: <b>'+state.served+'</b></p><button id="back" class="primary">Return to kitchen</button></div>';el('hire').onclick=hire;el('hire2').onclick=hire;el('upgrade').onclick=()=>{if(state.gold>=100){state.gold-=100;state.gold+=0;state.bonus=(state.bonus||0)+2;save();toast('Pantry upgraded! +2 gold per order.');render()} };el('back').onclick=()=>switchMode('cooking')}
-function hire(){if(state.gold<60)return;state.gold-=60;state.helpers++;save();toast('A new helper joined the household!');render()}
-function switchMode(mode){state.mode=mode;state.selected=[];state.prepared=null;state.orders=[];save();render()}
-function showPause(){el('modalContent').innerHTML='<h2 id="modalTitle">Game paused</h2><p>The kitchen is taking a breather. Cooking and guest patience are stopped.</p><button class="primary" id="resume">Resume game</button>';el('modalOverlay').classList.add('show');el('resume').onclick=()=>{state.paused=false;el('modalOverlay').classList.remove('show');save();render()}}
-function info(){el('modalContent').innerHTML='<h2 id="modalTitle">ⓘ Game information</h2><p><b>Castle Kitchen Madness</b><br>Version '+VERSION+'</p><div class="modal-row"><span>Check for updates</span><button id="checkUpdate">Check</button></div><div class="modal-row"><span>Restore previous version</span><button id="rollback">Restore</button></div><p id="updateStatus">Offline play is available after the first successful load. Updates require an internet connection.</p><hr><h3>How to play</h3><p>Choose a kitchen, tap three ingredients to match a guest’s recipe, prepare it, then serve the matching order. Visit the castle to hire helpers.</p><p>Holiday decorations and recipes will appear during the three weeks before supported US federal and state holidays when the game is online.</p>';el('modalOverlay').classList.add('show');el('checkUpdate').onclick=checkUpdate;el('rollback').onclick=rollback}
-async function checkUpdate(){const s=el('updateStatus');s.textContent='Checking…';try{const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('No version manifest');const data=await r.json();s.textContent=data.version===VERSION?'You have the latest version ('+VERSION+').':'Version '+data.version+' is available. Reload after the site finishes publishing to install it.';if(data.version!==VERSION){const b=document.createElement('button');b.textContent='Update now';b.onclick=async()=>{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}location.reload()};s.after(b)}}catch(e){s.textContent='Could not check for updates. You can keep playing offline.'}}
-async function rollback(){const s=el('updateStatus');if(!('serviceWorker'in navigator)){s.textContent='Version restore requires an installed offline game. Revisit while online first.';return}const reg=await navigator.serviceWorker.getRegistration();if(!reg||!reg.active){s.textContent='No active offline game cache was found.';return}s.textContent='Looking for the previous cached release…';const channel=new MessageChannel();channel.port1.onmessage=e=>{if(e.data&&e.data.ok){s.textContent='Restoring '+e.data.version+'. Reloading…';location.reload()}else{s.textContent=e.data?.message||'No previous cached release is available on this device yet.'}};reg.active.postMessage({type:'ROLLBACK'},[channel.port2])}
-function holidayEvent(){const now=new Date(),year=now.getFullYear();const dates=HOLIDAYS.map(([name,rule])=>{let d;if(rule.includes('Monday')||rule.includes('Thursday')){const [m,which,weekday]=rule.split(' ');const month=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m);if(which==='last'){d=new Date(year,month+1,0);while(d.getDay()!==1)d.setDate(d.getDate()-1)}else{d=new Date(year,month,1);const target=weekday==='Monday'?1:4;while(d.getDay()!==target)d.setDate(d.getDate()+1);d.setDate(d.getDate()+(Number(which[0])-1)*7)}}else{const [m,day]=rule.split('-');d=new Date(year,Number(m)-1,Number(day))}return{name,date:d}}).filter(x=>Math.ceil((x.date-now)/86400000)>=0&&Math.ceil((x.date-now)/86400000)<=21);return dates[0]||null}
-function applyAwayEarnings(){const elapsed=Math.max(0,Date.now()-(state.lastSeen||Date.now()));const minutes=Math.min(8*60,elapsed/60000);const earned=Math.floor(minutes/10)*3*state.helpers;if(earned>0){state.gold+=earned;toast('Your helpers earned '+earned+' gold while you were away.')}state.lastSeen=Date.now();save()}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));el('pauseBtn').onclick=()=>{state.paused=!state.paused;if(state.paused)showPause();else{el('modalOverlay').classList.remove('show');render()}updateHud()};el('infoBtn').onclick=info;el('closeModal').onclick=()=>{el('modalOverlay').classList.remove('show')};
-applyAwayEarnings();const event=holidayEvent();if(event)toast('Seasonal event near: '+event.name+'!');render();save();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function stageName(){const o=state.orders[0];return o?o.stages[state.stage]:''}
+function modeStations(){return state.mode==='cooking'?['boil','fire','chop','dry']:['mix','oven','dry']}
+function render(){
+ updateHud();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+ el('roomTitle').textContent=state.mode==='cooking'?'The Royal Kitchen':state.mode==='baking'?'The Castle Bakery':'Castle Management';
+ el('modeMark').textContent=state.mode==='cooking'?'🍲':state.mode==='baking'?'🥐':'🏰';
+ if(state.mode==='castle'){renderCastle();return}
+ if(!state.orders.length)newOrder();
+ const order=state.orders[0],stage=stageName(),stageInfo=stations[stage];
+ const view=el('gameView');
+ view.innerHTML=`
+ <div class="butler-lane"><div class="butler" aria-label="Your butler"><div class="butler-hair"></div><div class="butler-head">👨🏻</div><div class="butler-body"></div><div class="butler-leg"></div><div class="butler-leg two"></div></div>
+ <div class="speech"><div class="dish-picture">${order.emoji}</div><div><b>${order.name}</b><small>"The royal table awaits!"</small></div></div></div>
+ <div class="scene-grid">
+ <section class="pantry"><h2>🧺 Pantry</h2><p>Drag an ingredient to the workstation. On a phone, tap an ingredient, then tap a station.</p><div class="ingredient-grid" id="ingredientGrid"></div></section>
+ <section class="work-area"><h2>⚒️ Workstations</h2><p id="stageText">Next: ${stageInfo.name} · ${stageInfo.hint}</p><div class="station-grid" id="stationGrid"></div>
+ <div class="process-row"><button class="green" id="workBtn">Use workstation</button><button class="subtle" id="clearBtn">Clear station</button></div>
+ <div class="progress"><span id="progressFill"></span></div><div class="tray"><div><strong>🍽️ Serving tray</strong><div id="trayText">${state.prepared?'Dish ready!':'Waiting for a finished dish…'}</div></div><span class="plated" id="trayDish">${state.prepared?order.emoji:'🍽️'}</span><button class="green" id="serveBtn" ${state.prepared?'':'disabled'}>Serve</button></div>
+ </section></div><p class="help-line" id="helpLine">Make the dish shown in the butler’s bubble. Follow the workstation sequence.</p>`;
+ el('ingredientGrid').innerHTML=pantry[state.mode].map(([name,emoji])=>`<button class="ingredient" data-ingredient="${name}"><span class="emoji">${emoji}</span><small>${name}</small></button>`).join('');
+ el('stationGrid').innerHTML=modeStations().map(key=>{const s=stations[key],active=key===stage;return `<button class="station ${active?'active':''}" data-station="${key}"><span class="emoji">${s.emoji}</span><strong>${s.name}</strong><small>${active?'CURRENT STEP':s.sub}</small><span class="contents">${active?state.stationItems.map(x=>x.emoji).join(' '):''}</span></button>`}).join('');
+ el('ingredientGrid').querySelectorAll('[data-ingredient]').forEach(b=>{
+  b.addEventListener('pointerdown',e=>startDrag(e,b.dataset.ingredient,b.querySelector('.emoji').textContent));
+  b.addEventListener('click',()=>{if(state.paused)return;selected=b.dataset.ingredient;el('helpLine').textContent='Selected '+selected+'. Now tap the highlighted workstation.';});
+ });
+ el('stationGrid').querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>{if(selected){addIngredient(selected,b.dataset.station);selected=null}}));
+ el('workBtn').onclick=workStation;el('clearBtn').onclick=()=>{state.stationItems=[];save();render()};el('serveBtn').onclick=serve;
+ if(state.paused)pauseModal();
+}
+function startDrag(e,name,emoji){if(state.paused||e.button>0)return;dragName=name;ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=emoji;document.body.appendChild(ghost);moveGhost(e);document.onpointermove=moveGhost;document.onpointerup=endDrag}
+function moveGhost(e){if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}}
+function endDrag(e){document.onpointermove=null;document.onpointerup=null;if(ghost){ghost.remove();ghost=null}const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-station]');if(target&&dragName)addIngredient(dragName,target.dataset.station);dragName=null}
+function addIngredient(name,station){
+ if(state.paused)return;
+ if(station!==stageName()){tell('This step needs the '+stations[stageName()].name+'.');return}
+ if(state.batch){tell('This batch has moved on. Finish it before adding more.');return}
+ if(state.stationItems.length>=3){tell('The workstation is full.');return}
+ const item=pantry[state.mode].find(x=>x[0]===name);if(!item)return;
+ state.stationItems.push({name,emoji:item[1]});save();render();
+}
+function workStation(){
+ if(state.paused)return;
+ const order=state.orders[0];if(!order)return;
+ const required=order.items.slice().sort(),placed=state.stationItems.map(x=>x.name).sort();
+ if(placed.length!==3||placed.join('|')!==required.join('|')){tell('The ingredients are not quite right for '+order.name+'.');return}
+ const expected=order.stages[state.stage];
+ if(!expected){tell('That dish is already prepared.');return}
+ tell(stations[expected].name+' is working…');
+ el('workBtn').disabled=true;el('progressFill').style.width='100%';
+ setTimeout(()=>{
+  el('workBtn')?.removeAttribute('disabled');
+  if(state.paused)return;
+  state.stationItems=[];
+  if(state.stage<order.stages.length-1){state.stage++;state.batch=true;tell('Good! Now move the prepared batch to '+stations[order.stages[state.stage]].name+'.');}
+  else{state.prepared=order.name;state.batch=false;tell(order.name+' is ready for the royal table!');}
+  save();render();
+ },1100);
+}
+function serve(){if(!state.prepared)return;const order=state.orders[0];state.gold+=order.reward;state.renown+=2;state.served++;state.prepared=null;state.batch=null;state.stage=0;state.day=1+Math.floor(state.served/5);tell('The butler delivered '+order.emoji+' '+order.name+'! +'+order.reward+' gold.');newOrder();render()}
+function renderCastle(){el('gameView').innerHTML=`<section class="castle-panel"><h2>👑 Royal household</h2><p>Helpers earn a little gold while you are away.</p><div class="hire-row"><span>Kitchen apprentice<br><small>60 gold · helps the kitchen</small></span><button id="hire">Hire</button></div><div class="hire-row"><span>Bakery assistant<br><small>60 gold · helps the bakery</small></span><button id="hire2">Hire</button></div><p>Helpers: <b>${state.helpers}</b> · Dishes served: <b>${state.served}</b></p><button id="back" class="green">Back to kitchen</button></section>`;
+ ['hire','hire2'].forEach(id=>el(id).onclick=()=>{if(state.gold<60){tell('You need 60 gold.');return}state.gold-=60;state.helpers++;save();render()});el('back').onclick=()=>switchMode('cooking')}
+function switchMode(mode){state.mode=mode;state.orders=[];state.stationItems=[];state.stage=0;state.batch=null;state.prepared=null;selected=null;save();render()}
+function pauseModal(){el('modalContent').innerHTML='<h2>Game paused</h2><p>The royal kitchen is taking a break.</p><button class="green" id="resume">Resume</button>';el('overlay').classList.add('show');el('resume').onclick=()=>{state.paused=false;el('overlay').classList.remove('show');render()}}
+function info(){el('modalContent').innerHTML='<h2>ⓘ Castle Kitchen Madness</h2><p>Version '+VERSION+'</p><p>Drag pantry ingredients to the correct workstation. On touchscreens, tap an ingredient and then its workstation. Complete each preparation step, then serve the dish shown in the butler’s bubble.</p><div class="hire-row"><span>Check for updates</span><button id="check">Check</button></div><div class="hire-row"><span>Restore previous cached release</span><button id="rollback">Restore</button></div><p id="status">Offline play works after the first successful online load.</p>';el('overlay').classList.add('show');el('check').onclick=checkUpdate;el('rollback').onclick=rollback}
+async function checkUpdate(){const s=el('status');try{const r=await fetch('./version.json?'+Date.now(),{cache:'no-store'}),v=await r.json();s.textContent=v.version===VERSION?'You have the latest version.':'Version '+v.version+' is available. Reloading will install it.';if(v.version!==VERSION){const b=document.createElement('button');b.textContent='Update now';b.onclick=async()=>{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update();location.reload()};s.after(b)}}catch(e){s.textContent='Could not check while offline.'}}
+async function rollback(){const s=el('status'),reg=await navigator.serviceWorker?.getRegistration();if(!reg?.active){s.textContent='No installed offline version found.';return}const ch=new MessageChannel();ch.port1.onmessage=e=>{s.textContent=e.data.ok?'Restoring '+e.data.version+'…':e.data.message;if(e.data.ok)location.reload()};reg.active.postMessage({type:'ROLLBACK'},[ch.port2])}
+function away(){const mins=Math.min(480,Math.max(0,(Date.now()-(state.lastSeen||Date.now()))/60000));const gain=Math.floor(mins/10)*2*state.helpers;if(gain){state.gold+=gain;tell('Your helpers brought in '+gain+' gold while you were away.')}save()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+el('pauseBtn').onclick=()=>{state.paused=!state.paused;if(state.paused)pauseModal();else{el('overlay').classList.remove('show');render()}updateHud()};
+el('infoBtn').onclick=info;el('closeModal').onclick=()=>el('overlay').classList.remove('show');
+away();render();save();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script></body></html>
