@@ -1,5 +1,5 @@
 const CACHE_PREFIX='castle-kitchen-shell-';
-const VERSION='1.0.1';
+const VERSION='1.1.0';
 const CURRENT=CACHE_PREFIX+VERSION;
 const META='castle-kitchen-meta';
 const ACTIVE_KEY='/active-shell';
