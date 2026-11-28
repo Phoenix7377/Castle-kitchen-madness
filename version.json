@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "released": "2026-11-28",
-  "notes": "First playable foundation with cooking, baking, castle hiring, local saves, offline shell and cached-release rollback support."
+  "notes": "Visual kitchen redesign with an animated butler, illustrated dish requests, drag-and-drop ingredients, and multi-step cooking and baking workstations."
 }
